@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Status whitelisty — MauveSMP II</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=wl20261116">
+</head>
+
+<body class="whitelist-page">
+    <header class="nav-wrap scrolled">
+        <nav class="nav container"><a class="brand" href="index.html">ᛗ MAUVESMP II</a>
+            <div class="nav-links"><a href="whitelist.html">← Formularz</a></div>
+        </nav>
+    </header>
+    <main style="padding-top:125px">
+        <div class="container wl-status-layout">
+            <div class="eyebrow">WYSOKA RADA / REKRUTACJA</div>
+            <h1>LOS TWOJEGO <em>PODANIA</em></h1>
+            <p>Podaj numer i tajny kod otrzymany po wysłaniu formularza.</p>
+            <form class="wl-status-box" id="wlLookup"><label>Numer podania<input name="number" type="number" min="1"
+                        required></label><label>Tajny kod dostępu<input name="code" minlength="64" maxlength="64"
+                        required autocomplete="off"></label><button type="submit" class="primary-btn">SPRAWDŹ PODANIE
+                    →</button>
+                <p id="wlStatusMessage" role="status"></p>
+            </form>
+            <div class="wl-status-box" id="wlResult" hidden>
+                <h2 id="wlResultHeading"></h2>
+                <div id="wlResultInfo"></div>
+                <h3>Historia decyzji</h3>
+                <div id="wlHistory"></div>
+                <div id="wlReviseBox" hidden>
+                    <h3>Wysoka Rada prosi o poprawki</h3>
+                    <p>Popraw wymagane informacje i ponownie prześlij podanie. Nick Minecraft pozostaje bez zmian.</p>
+                    <form id="wlReviseForm"></form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="whitelist-status.js?v=wl20261116"></script>
+</body>
+
+</html>
