@@ -36,6 +36,28 @@ function whitelistPayload(form) {
   return {minecraft_nick:d.minecraft.trim(),discord_name:d.discord.trim(),rp_experience:d.experience,motivation:`Dlaczego MauveSMP II: ${d.why}\nPomysł na RP: ${d.roleplay}\nPróba charakteru: ${d.motivation}`,rp_rules_answer:d.rpRules,rule_violation_answer:d.violation,rules_accepted:!!form.querySelector('input[type="checkbox"]:checked'),character_name:d.character,profession:d.profession,origin:d.origin,backstory:d.story,personality:d.personality};
 }
 const whitelistForm = document.getElementById('whitelistForm');
+let wlGateOpen = null, wlSubmitted = false, wlSending = false;
+async function refreshPublicWhitelist() {
+ const label = document.getElementById('wlPublicStatus');
+ if (!label && !whitelistForm) return;
+ try {
+  const response = await fetch(WHITELIST_ENDPOINT.split('/functions/')[0]+'/rest/v1/rpc/get_whitelist_open', {method:'POST',headers:{apikey:WHITELIST_KEY,'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(8000)});
+  if (!response.ok) throw new Error('status');
+  const open = await response.json(); if(typeof open !== 'boolean') throw new Error('status');
+  wlGateOpen = open;
+ } catch { wlGateOpen = null; }
+ const color = wlGateOpen===true?'#6cff9a':wlGateOpen===false?'#ff646e':'#c6a86a';
+ if(label){label.textContent=wlGateOpen===true?'Whitelist otwarta':wlGateOpen===false?'Whitelist zamknięta':'Status niedostępny';label.style.color=color;const dot=label.closest('.whitelist-line').querySelector('.status-dot');dot.style.background=color;dot.style.boxShadow='0 0 12px '+color;}
+ if(whitelistForm && !wlSubmitted && !wlSending){
+  const notice=document.getElementById('wlGateNotice');const open=wlGateOpen===true;
+  whitelistForm.hidden=!open;whitelistForm.style.display=open?'':'none';notice.hidden=open;notice.style.display=open?'none':'';
+  document.getElementById('wlGateTitle').textContent=wlGateOpen===false?'Bramy krainy zamknięte':'Status rekrutacji niedostępny';
+  document.getElementById('wlGateTitle').style.color=color;
+  document.getElementById('wlGateText').textContent=wlGateOpen===false?'Whitelist jest obecnie zamknięta. Oczekuj na ponowne otwarcie bram Drugiej Ery.':'Nie udało się sprawdzić statusu. Spróbuj ponownie za chwilę.';
+ }
+}
+if(document.getElementById('wlPublicStatus') || whitelistForm){refreshPublicWhitelist();setInterval(refreshPublicWhitelist,15000);window.addEventListener('focus',refreshPublicWhitelist);}
+
 const story = document.querySelector('textarea[name="story"]');
 const storyCount = document.getElementById('storyCount');
 if (story && storyCount) story.addEventListener('input',()=>storyCount.textContent=story.value.length);
@@ -68,9 +90,12 @@ if (whitelistForm) {
  whitelistForm.addEventListener('input',e=>e.target.classList?.remove('wl-invalid'));
  whitelistForm.addEventListener('submit',async e=>{
  e.preventDefault();const msg=document.getElementById('formMessage');
+ if (wlSending || wlSubmitted || wlGateOpen !== true) return;
  if (!validateWhitelistForm(whitelistForm)) return;
+ wlSending=true;
  const button=whitelistForm.querySelector('[type="submit"]');button.disabled=true;msg.textContent='Wysyłanie podania do Wysokiej Rady…';
  try {const result=await whitelistRequest({action:'create',...whitelistPayload(whitelistForm)});
+  wlSubmitted=true;
   const number=result.application.application_number;
   document.getElementById('wlCreatedNumber').textContent='#'+number;
   document.getElementById('wlCreatedCode').textContent=result.access_code;
@@ -78,7 +103,7 @@ if (whitelistForm) {
   whitelistForm.querySelectorAll('input,textarea,button').forEach(el=>{if(el.id!=='wlCopyCode')el.disabled=true;});
   document.getElementById('wlCopyCode').onclick=()=>navigator.clipboard.writeText(result.access_code);
   document.getElementById('whitelistSuccess').hidden=false;msg.textContent='';
- }catch(error){msg.textContent='✦ '+error.message;}finally{button.disabled=false;}
+ }catch(error){msg.textContent='✦ '+error.message; if(error.message.includes('Whitelist zamknięta')) wlGateOpen=false;}finally{wlSending=false;button.disabled=wlSubmitted; if(!wlSubmitted) refreshPublicWhitelist();}
 });
 }
 
