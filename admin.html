@@ -195,6 +195,7 @@
             </section>
             <section data-panel="whitelist" class="page" hidden>
                 <div class="section-heading"><div><p class="eyebrow">BRAMA DRUGIEJ ERY</p><h2>Podania whitelist i postacie RP</h2></div><button class="outline" id="wlRefresh" type="button">↻ Odśwież</button></div>
+                <div class="card section-card"><p class="eyebrow">ZARZĄDZANIE REKRUTACJĄ</p><h3 id="wlGateAdminStatus" aria-live="polite">Sprawdzanie statusu…</h3><p class="muted">Zamknięcie blokuje nowe podania. Dotychczasowe podania pozostają dostępne.</p><button class="outline" type="button" id="wlGateToggle" hidden disabled>Zmień status</button><p class="muted" id="wlGateAdminMessage" role="status"></p></div>
                 <div class="card section-card"><p class="muted" id="wlAdminInfo" role="status">Otwórz zakładkę, aby pobrać zgłoszenia.</p>
                 <label>Filtruj status<select id="wlAdminFilter"><option value="">Wszystkie</option><option value="pending">Oczekujące</option><option value="in_review">W ocenie</option><option value="changes_requested">Do poprawy</option><option value="approved">Zaakceptowane</option><option value="rejected">Odrzucone</option></select></label><div id="wlAdminList" class="wl-admin-list"></div></div>
                 <div class="card section-card" id="wlAdminDetail" hidden><div class="wl-detail-heading"><h3 id="wlAdminHeading">Podanie</h3><button type="button" class="outline" id="wlCollapse" aria-expanded="true" aria-controls="wlDetailBody">− Zwiń podanie</button></div><div id="wlDetailBody"><div id="wlAdminFields"></div><h3>Historia decyzji</h3><div id="wlAdminHistory"></div>
@@ -223,7 +224,7 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <dialog id="councilEdit"><form id="councilForm"><h2>Edytuj administratora</h2><label>Nick<input id="councilNick" required minlength="2" maxlength="40"></label><label>Ranga<select id="councilRank"><option value="owner">Właściciel</option><option value="head_admin">Head Administrator</option><option value="admin">Administrator</option></select></label><label><input type="checkbox" id="councilActive"> Konto aktywne</label><button id="councilSave" type="submit">Zapisz</button><button type="button" onclick="document.getElementById('councilEdit').close()">Anuluj</button></form></dialog>
-    <script src="admin.js?v=council20261206"></script>
+    <script src="admin.js?v=wl-gate-1"></script>
 </body>
 
 </html>
