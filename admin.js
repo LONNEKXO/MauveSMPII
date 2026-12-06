@@ -158,7 +158,7 @@ function setView(view) {
   $('sidebar').classList.remove('mobile-open');
   if (view === 'applications') loadApplications();
   if (view === 'tickets') loadTickets();
-  if (view === 'whitelist') loadWhitelist();
+  if (view === 'whitelist') { loadWhitelist(); loadWhitelistGate(); }
 }
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
 $('openAccounts').addEventListener('click', () => setView('accounts'));
@@ -473,3 +473,17 @@ function editCouncil(account){
  const dialog=$('councilEdit'); $('councilNick').value=account.username; $('councilRank').value=account.rank; $('councilActive').checked=account.active;
  $('councilForm').onsubmit=async e=>{e.preventDefault();const button=$('councilSave');button.disabled=true;try{if(await saveCouncil({target_id:account.id,operation:'edit',new_username:$('councilNick').value.trim(),new_rank:$('councilRank').value,new_active:$('councilActive').checked}))dialog.close();}finally{button.disabled=false;}}; dialog.showModal();
 }
+
+// Centralny status rekrutacji — uprawnienia sprawdza również baza.
+let gateAdminOpen = null;
+async function loadWhitelistGate(){
+ const b=$('wlGateToggle'), label=$('wlGateAdminStatus');
+ b.hidden=!['founder','owner'].includes(currentRank);b.disabled=true;
+ try{const {data,error}=await db.rpc('get_whitelist_open');if(error||typeof data!=='boolean')throw error||new Error('Nieprawidłowy status');gateAdminOpen=data;label.textContent=data?'● Whitelist otwarta':'● Whitelist zamknięta';label.style.color=data?'#87dcb5':'#ff646e';b.textContent=data?'Zamknij whitelistę':'Otwórz whitelistę';b.disabled=false;}catch(e){gateAdminOpen=null;label.textContent='Status niedostępny';$('wlGateAdminMessage').textContent=e.message;}
+}
+$('wlGateToggle').addEventListener('click',async()=>{
+ if(!['founder','owner'].includes(currentRank)||gateAdminOpen===null)return;
+ const next=!gateAdminOpen;if(!confirm(next?'Otworzyć whitelistę?':'Zamknąć whitelistę?'))return;
+ const b=$('wlGateToggle');b.disabled=true;
+ try{const {error}=await db.rpc('set_whitelist_open',{p_open:next});if(error)throw error;$('wlGateAdminMessage').textContent='Status zapisany.';}catch(e){$('wlGateAdminMessage').textContent=e.message;}finally{await loadWhitelistGate();}
+});
