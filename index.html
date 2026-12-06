@@ -18,6 +18,28 @@
     }
     #team .team-card { min-width: 0; }
     #team .team-card h3 { overflow-wrap: anywhere; }
+  
+    .discord-gate { padding: clamp(36px,6vw,90px) 0; }
+    .discord-portal { position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:1fr auto; align-items:center; gap:32px; padding:clamp(28px,5vw,76px); border:1px solid #7350a5; background:radial-gradient(ellipse at 85% 50%,#38235b 0%,transparent 65%),#100b19; box-shadow:0 0 45px #8955dc20; animation:discordAura 5s ease-in-out infinite; }
+    .discord-portal::before { content:''; position:absolute; inset:-150%; z-index:-1; background:conic-gradient(transparent 35%,#9c6cff20 48%,transparent 60%); animation:discordOrbit 16s linear infinite; pointer-events:none; }
+    .discord-copy { position:relative; z-index:1; }
+    .discord-copy small { color:#bda0ed; font-size:11px; font-weight:800; letter-spacing:.25em; }
+    .discord-copy h2 { font-family:Cinzel,serif; font-size:clamp(30px,4vw,58px); line-height:1.12; color:#f4eaff; margin:18px 0; }
+    .discord-copy p { color:#bcb0cb; max-width:540px; line-height:1.7; margin:0; }
+    .discord-cta { position:relative; display:flex; align-items:center; gap:18px; padding:25px 32px; color:white; text-decoration:none; background:linear-gradient(120deg,#5036a4,#8551dc); border:1px solid #c0a2ff; box-shadow:0 0 30px #8755df55; transition:transform .3s,box-shadow .3s; overflow:hidden; }
+    .discord-cta::after { content:''; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,#ffffff30 50%,transparent 70%); transform:translateX(-110%); animation:discordShine 5s infinite; pointer-events:none; }
+    .discord-cta:hover,.discord-cta:focus-visible { transform:translateY(-5px); box-shadow:0 0 45px #a67aff99; color:white; }
+    .discord-cta svg { width:48px; height:48px; flex:none; }
+    .discord-cta strong { display:block; font-size:clamp(15px,2vw,21px); letter-spacing:.06em; }
+    .discord-cta small { display:block; color:#e4d7ff; margin-top:6px; font-size:11px; letter-spacing:.12em; }
+    .discord-arrow { font-size:26px; transition:transform .3s; } .discord-cta:hover .discord-arrow { transform:translateX(5px); }
+    .discord-rune { position:absolute; right:8%; top:50%; transform:translateY(-50%); font-size:300px; color:#b48aff0c; pointer-events:none; z-index:-1; }
+    @keyframes discordOrbit { to { transform:rotate(360deg); } }
+    @keyframes discordAura { 50% { box-shadow:0 0 65px #8955dc40; border-color:#a47be0; } }
+    @keyframes discordShine { 0%,65% { transform:translateX(-110%); } 90%,100% { transform:translateX(110%); } }
+    @media(max-width:850px) { .discord-portal { grid-template-columns:1fr; } .discord-cta { width:fit-content; max-width:100%; box-sizing:border-box; } }
+    @media(max-width:420px) { .discord-cta { padding:18px 14px; gap:10px; } .discord-cta svg { width:32px; height:32px; } }
+    @media(prefers-reduced-motion:reduce) { .discord-portal,.discord-portal::before,.discord-cta::after { animation:none; } .discord-cta { transition:none; } }
   </style>
 </head>
 
@@ -36,7 +58,7 @@
           class="mini-flame">♠</span><span>MAUVE<span>SMP</span> <b>II</b></span></a><button class="menu-btn"
         id="menuBtn">☰</button>
       <div class="nav-links" id="navLinks"><a href="#about">Świat</a><a href="lore.html">Kroniki</a><a
-          href="regulamin.html">Prawo</a><a href="#faq">FAQ</a><a href="#team">Rada</a><a href="ticket.html">Wsparcie</a><a href="whitelist.html"
+          href="regulamin.html">Prawo</a><a href="#faq">FAQ</a><a href="#team">Rada</a><a href="ticket.html">Wsparcie</a><a href="https://discord.gg/5E6mDN5NVc" target="_blank" rel="noopener noreferrer">Discord</a><a href="whitelist.html"
           class="nav-cta">Whitelist</a></div>
     </nav>
   </header>
@@ -222,6 +244,22 @@
             <p>Wspiera graczy i dba o przebieg rozgrywki roleplay.</p>
             <div class="team-social">Wysoka Rada</div>
           </article>
+        </div>
+      </div>
+    </section>
+        <section class="discord-gate" id="discord" aria-labelledby="discord-heading">
+      <div class="container">
+        <div class="discord-portal">
+          <div class="discord-rune" aria-hidden="true">ᛗ</div>
+          <div class="discord-copy">
+            <small>MAUVESMP II / SPOŁECZNOŚĆ</small>
+            <h2 id="discord-heading">POZA GRANICAMI<br>KRONIK.</h2>
+            <p>Poznaj innych wędrowców, śledź wieści z krainy i stań się częścią społeczności Drugiej Ery. Twoja historia zaczyna się tutaj.</p>
+          </div>
+          <a class="discord-cta" href="https://discord.gg/5E6mDN5NVc" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4a19 19 0 0 0-4.7-1.5l-.6 1.2a17 17 0 0 0-6 0l-.6-1.2a19 19 0 0 0-4.7 1.5C.7 8.9-.1 13.3.3 17.6a19 19 0 0 0 5.8 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a14 14 0 0 0 12.2 0l.5.4-1.9.9 1.2 2a19 19 0 0 0 5.8-2.9c.5-5-1-9.4-3.4-13.2ZM8 15.1c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.3 8 10.3s2.1 1.1 2.1 2.4S9.2 15.1 8 15.1Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Z"/></svg>
+            <span><strong>DOŁĄCZ NA DISCORDA</strong><small>OFICJALNY SERWER MAUVESMP II</small></span><b class="discord-arrow" aria-hidden="true">↗</b>
+          </a>
         </div>
       </div>
     </section>
