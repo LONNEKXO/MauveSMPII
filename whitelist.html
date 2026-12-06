@@ -60,7 +60,8 @@
                         </div>
                     </div>
                 </div>
-                <form class="whitelist-form reveal delay-1" id="whitelistForm">
+                <div id="wlGateNotice" class="whitelist-form" role="status" style="align-self:start"><div class="form-heading"><span>BRAMA DRUGIEJ ERY</span><b>II</b></div><h2 id="wlGateTitle">Sprawdzanie rekrutacji…</h2><p id="wlGateText">Prosimy o chwilę cierpliwości.</p><p><a class="ticket-check-link" href="whitelist-status.html">Sprawdź istniejące podanie →</a></p><p><a class="ticket-check-link" href="index.html">Powrót na stronę główną →</a></p></div>
+                <form class="whitelist-form reveal delay-1" id="whitelistForm" hidden style="display:none">
                     <div class="form-heading"><span>FORMULARZ WĘDROWCA</span><b>II</b></div>
                     <div class="form-grid"><label><span>Nick Minecraft *</span><input name="minecraft"
                                 pattern="[A-Za-z0-9_]{3,16}" required minlength="3" maxlength="16"
@@ -156,7 +157,7 @@
             <div class="footer-links"><a href="index.html">Kroniki</a><a href="regulamin.html">Prawo</a></div>
         </div>
     </footer>
-    <script src="script.js?v=wl20261116"></script>
+    <script src="script.js?v=wl-gate-1"></script>
 </body>
 
 </html>
