@@ -12,6 +12,96 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .codex-toc {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+            gap: 10px;
+            margin: 0 0 42px;
+            padding: 24px;
+            border: 1px solid #392c49;
+            background: #100c19;
+            border-radius: 12px
+        }
+
+        .codex-toc h3 {
+            grid-column: 1/-1;
+            color: #c5a5ef;
+            font-family: Cinzel, serif;
+            margin: 0 0 10px
+        }
+
+        .codex-toc a {
+            padding: 12px;
+            color: #ded0f1;
+            border: 1px solid #30243d;
+            text-decoration: none;
+            border-radius: 6px
+        }
+
+        .codex-toc a:hover,
+        .codex-toc a:focus-visible {
+            background: #281b3d;
+            color: white
+        }
+
+        .codex-chapter {
+            scroll-margin-top: 110px;
+            min-width: 0
+        }
+
+        .codex-chapter>div {
+            min-width: 0;
+            flex: 1
+        }
+
+        .codex-chapter .codex-point {
+            display: grid;
+            grid-template-columns: 3em minmax(0, 1fr);
+            gap: 10px;
+            padding: 14px 0;
+            margin: 0;
+            border-bottom: 1px solid #ffffff12;
+            line-height: 1.75;
+            color: #d0c7dc
+        }
+
+        .codex-point strong {
+            color: #c6a5ef
+        }
+
+        .codex-back {
+            display: inline-block;
+            margin-top: 18px;
+            color: #c6a5ef;
+            font-size: .85rem
+        }
+
+        .codex-toc {
+            scroll-margin-top: 110px
+        }
+
+        @media(max-width:600px) {
+            .codex-chapter.rule {
+                display: block;
+                padding: 18px
+            }
+
+            .codex-chapter.rule>b {
+                display: block;
+                margin-bottom: 12px
+            }
+
+            .codex-chapter .codex-point {
+                grid-template-columns: 2.5em minmax(0, 1fr);
+                gap: 6px
+            }
+
+            .codex-toc {
+                padding: 14px
+            }
+        }
+    </style>
 </head>
 
 <body class="rules-page">
@@ -49,40 +139,170 @@
                     <h2>ZASADY MAUVESMP II</h2>
                     <p>Zasady obowiązujące na MauveSMP II.</p>
                 </div>
+                <nav class="codex-toc" id="spis-tresci" aria-label="Spis treści regulaminu">
+                    <h3>Spis treści</h3><a href="#rozdzial-1">01 · Administracja</a><a href="#rozdzial-2">02 · Zasady
+                        ogólne</a><a href="#rozdzial-3">03 · RolePlay (RP)</a><a href="#rozdzial-4">04 · PvP (Player vs
+                        Player)</a><a href="#rozdzial-5">05 · Ochrona mienia i budowli</a><a href="#rozdzial-6">06 ·
+                        Komunikacja</a><a href="#rozdzial-7">07 · Kary</a><a href="#rozdzial-8">08 · Definicje pojęć</a>
+                </nav>
                 <div class="rules-list">
-                    <article class="rule reveal"><b>I</b>
+                    <article class="rule codex-chapter" id="rozdzial-1"><b>I</b>
                         <div>
-                            <h3>Szanuj drugą stronę</h3>
-                            <p>RP może być brutalne. Gracze nie muszą. Konflikt postaci nigdy nie jest wymówką do
-                                atakowania człowieka po drugiej stronie ekranu.</p>
+                            <h3>1. Administracja</h3>
+                            <p class="codex-point"><strong>1.1.</strong><span>Administracja zastrzega sobie prawo do
+                                    ukarania gracza (kick, mute, ban) bez obowiązku podawania szczegółowego
+                                    uzasadnienia, w celu zapewnienia porządku oraz prawidłowego funkcjonowania
+                                    serwera.</span></p>
+                            <p class="codex-point"><strong>1.2.</strong><span>Decyzje administracji są ostateczne i
+                                    obowiązujące dla wszystkich graczy.</span></p>
+                            <p class="codex-point"><strong>1.3.</strong><span>Administracja ma prawo ingerować w
+                                    rozgrywkę w przypadku naruszenia regulaminu lub zakłócania przebiegu
+                                    RolePlay.</span></p>
+                            <p class="codex-point"><strong>1.4.</strong><span>Wykorzystywanie błędów gry (bugów),
+                                    exploitów oraz prób obchodzenia zasad będzie skutkować konsekwencjami.</span></p><a
+                                class="codex-back" href="#spis-tresci">↑ Wróć do spisu treści</a>
                         </div>
                     </article>
-                    <article class="rule reveal"><b>II</b>
+                    <article class="rule codex-chapter" id="rozdzial-2"><b>II</b>
                         <div>
-                            <h3>Graj swoją postacią</h3>
-                            <p>Oddzielaj wiedzę gracza od wiedzy postaci. Nie wykorzystuj informacji zdobytych poza
-                                rozgrywką do uzyskania przewagi w RP.</p>
+                            <h3>2. Zasady ogólne</h3>
+                            <p class="codex-point"><strong>2.1.</strong><span>Każdy gracz zobowiązany jest do zachowania
+                                    kultury osobistej wobec innych uczestników serwera.</span></p>
+                            <p class="codex-point"><strong>2.2.</strong><span>Zakazane jest używanie cheatów, exploitów
+                                    oraz oprogramowania dającego nieuczciwą przewagę.</span></p>
+                            <p class="codex-point"><strong>2.3.</strong><span>Zabrania się reklamowania innych serwerów
+                                    lub usług bez zgody administracji.</span></p>
+                            <p class="codex-point"><strong>2.4.</strong><span>Zabrania się tworzenia konstrukcji,
+                                    mechanizmów lub urządzeń powodujących nadmierne obciążenie serwera (tzw. maszyny
+                                    generujące lag). Działania tego typu będą skutkować nałożeniem kary
+                                    permanentnej.</span></p>
+                            <p class="codex-point"><strong>2.5.</strong><span>Wszelkie próby celowego zakłócania
+                                    działania serwera, w tym jego przeciążania, atakowania lub doprowadzania do awarii
+                                    (crashowania), są surowo zabronione i będą skutkować natychmiastową blokadą
+                                    permanentną.</span></p>
+                            <p class="codex-point"><strong>2.6.</strong><span>Udostępnianie konta innym osobom odbywa
+                                    się na własną odpowiedzialność. Właściciel konta odpowiada za wszystkie działania na
+                                    nim wykonane.</span></p>
+                            <p class="codex-point"><strong>2.7.</strong><span>Zakazuje się szerzenia symboli
+                                    nazistowskich na serwerze.</span></p><a class="codex-back" href="#spis-tresci">↑
+                                Wróć do spisu treści</a>
                         </div>
                     </article>
-                    <article class="rule reveal"><b>III</b>
+                    <article class="rule codex-chapter" id="rozdzial-3"><b>III</b>
                         <div>
-                            <h3>Historia ponad wygraną</h3>
-                            <p>Nie każda sytuacja musi kończyć się zwycięstwem. Dobre RP tworzy opowieści również z
-                                porażek, zdrad i konsekwencji.</p>
+                            <h3>3. RolePlay (RP)</h3>
+                            <p class="codex-point"><strong>3.1.</strong><span>Gracz zobowiązany jest do odgrywania
+                                    swojej postaci (IC) w sposób spójny i realistyczny.</span></p>
+                            <p class="codex-point"><strong>3.2.</strong><span>Zakazane jest wykorzystywanie informacji
+                                    spoza gry (MG).</span></p>
+                            <p class="codex-point"><strong>3.3.</strong><span>Zakazane jest wykonywanie działań
+                                    nierealistycznych lub wymuszonych (PG).</span></p>
+                            <p class="codex-point"><strong>3.4.</strong><span>Każda akcja RP powinna mieć uzasadnienie
+                                    fabularne.</span></p>
+                            <p class="codex-point"><strong>3.5.</strong><span>Gracze zobowiązani są do utrzymywania
+                                    spójności klimatu serwera oraz unikania działań psujących immersję.</span></p><a
+                                class="codex-back" href="#spis-tresci">↑ Wróć do spisu treści</a>
                         </div>
                     </article>
-                    <article class="rule reveal"><b>IV</b>
+                    <article class="rule codex-chapter" id="rozdzial-4"><b>IV</b>
                         <div>
-                            <h3>Zero cheatów i exploitów</h3>
-                            <p>Każda zewnętrzna przewaga, x-ray, niedozwolone modyfikacje i świadome wykorzystywanie
-                                błędów niszczą wspólną rozgrywkę.</p>
+                            <h3>4. PvP (Player vs Player)</h3>
+                            <p class="codex-point"><strong>4.1.</strong><span>PvP dozwolone jest wyłącznie w ramach
+                                    RolePlay i musi wynikać z sytuacji fabularnej.</span></p>
+                            <p class="codex-point"><strong>4.2.</strong><span>Zabrania się inicjowania walk PvP bez
+                                    uzasadnienia RP, w szczególności w wyniku znudzenia lub chęci losowej walki.</span>
+                            </p>
+                            <p class="codex-point"><strong>4.3.</strong><span>Każda interakcja prowadząca do PvP powinna
+                                    być poprzedzona odpowiednią akcją RP.</span></p>
+                            <p class="codex-point"><strong>4.4.</strong><span>Zabijanie innych graczy bez uzasadnienia
+                                    fabularnego (RDM) jest zabronione.</span></p>
+                            <p class="codex-point"><strong>4.5.</strong><span>Nadużywanie mechaniki PvP lub prowokowanie
+                                    walk bez podstaw RP będzie karane.</span></p>
+                            <p class="codex-point"><strong>4.6.</strong><span>Po śmierci postaci zabrania się
+                                    natychmiastowego powrotu do miejsca zdarzenia w celu kontynuowania walki lub
+                                    dokonania odwetu bez odpowiedniego uzasadnienia RP.</span></p>
+                            <p class="codex-point"><strong>4.7.</strong><span>Zabrania się prowokowania innych graczy w
+                                    celu wymuszenia interakcji PvP lub sytuacji RP bez uzasadnienia fabularnego.</span>
+                            </p><a class="codex-back" href="#spis-tresci">↑ Wróć do spisu treści</a>
                         </div>
                     </article>
-                    <article class="rule reveal"><b>V</b>
+                    <article class="rule codex-chapter" id="rozdzial-5"><b>V</b>
                         <div>
-                            <h3>Szanuj świat</h3>
-                            <p>Grief, bezsensowne niszczenie i działania pozbawione podstaw fabularnych nie należą do
-                                świata MauveSMP.</p>
+                            <h3>5. Ochrona mienia i budowli</h3>
+                            <p class="codex-point"><strong>5.1.</strong><span>Budowle graczy stanowią istotną część
+                                    rozgrywki i podlegają ochronie.</span></p>
+                            <p class="codex-point"><strong>5.2.</strong><span>Zabrania się niszczenia, uszkadzania lub
+                                    ingerowania w cudze budowle bez uzasadnienia fabularnego oraz zgody
+                                    administracji.</span></p>
+                            <p class="codex-point"><strong>5.3.</strong><span>Działania destrukcyjne (np. użycie TNT,
+                                    podpalenia) wymagają uprzedniej zgody administracji.</span></p>
+                            <p class="codex-point"><strong>5.4.</strong><span>Kradzieże oraz włamania są dozwolone
+                                    wyłącznie w ramach RolePlay i nie mogą prowadzić do trwałego zniszczenia
+                                    mienia.</span></p>
+                            <p class="codex-point"><strong>5.5.</strong><span>Celowe niszczenie dużych projektów
+                                    budowlanych będzie traktowane jako poważne naruszenie regulaminu.</span></p>
+                            <p class="codex-point"><strong>5.6.</strong><span>Gracz zobowiązany jest do naprawienia
+                                    szkód wyrządzonych w trakcie działań RP, o ile administracja nie postanowi
+                                    inaczej.</span></p><a class="codex-back" href="#spis-tresci">↑ Wróć do spisu
+                                treści</a>
+                        </div>
+                    </article>
+                    <article class="rule codex-chapter" id="rozdzial-6"><b>VI</b>
+                        <div>
+                            <h3>6. Komunikacja</h3>
+                            <p class="codex-point"><strong>6.1.</strong><span>Zabrania się spamu, obrażania innych
+                                    graczy oraz prowokowania konfliktów.</span></p>
+                            <p class="codex-point"><strong>6.2.</strong><span>Gracze zobowiązani są do rozróżniania
+                                    komunikacji RP (IC) i poza RP (OOC).</span></p>
+                            <p class="codex-point"><strong>6.3.</strong><span>Zabrania się publikowania treści
+                                    wulgarnych, obraźliwych, dyskryminujących lub nieodpowiednich.</span></p><a
+                                class="codex-back" href="#spis-tresci">↑ Wróć do spisu treści</a>
+                        </div>
+                    </article>
+                    <article class="rule codex-chapter" id="rozdzial-7"><b>VII</b>
+                        <div>
+                            <h3>7. Kary</h3>
+                            <p class="codex-point"><strong>7.1.</strong><span>Naruszenie regulaminu skutkować może
+                                    nałożeniem kary w postaci ostrzeżenia, wyciszenia, wyrzucenia z serwera lub blokady
+                                    konta.</span></p>
+                            <p class="codex-point"><strong>7.2.</strong><span>Próby omijania kar będą skutkować ich
+                                    zaostrzeniem.</span></p>
+                            <p class="codex-point"><strong>7.3.</strong><span>Naruszenia związane z celowym obciążaniem
+                                    lub destabilizacją serwera traktowane są jako najcięższe przewinienia i skutkują
+                                    karą permanentną bez możliwości odwołania.</span></p>
+                            <p class="codex-point"><strong>7.4.</strong><span>Nieznajomość regulaminu nie zwalnia z
+                                    obowiązku jego przestrzegania.</span></p><a class="codex-back" href="#spis-tresci">↑
+                                Wróć do spisu treści</a>
+                        </div>
+                    </article>
+                    <article class="rule codex-chapter" id="rozdzial-8"><b>VIII</b>
+                        <div>
+                            <h3>8. Definicje pojęć</h3>
+                            <p class="codex-point"><strong>8.1.</strong><span><strong>IC (In Character)</strong> -
+                                    działania oraz wypowiedzi gracza jako odgrywanej postaci w świecie gry.</span></p>
+                            <p class="codex-point"><strong>8.2.</strong><span><strong>OOC (Out of Character)</strong> -
+                                    komunikacja lub działania niezwiązane z postacią, prowadzone poza RolePlay.</span>
+                            </p>
+                            <p class="codex-point"><strong>8.3.</strong><span><strong>RP (RolePlay)</strong> -
+                                    odgrywanie postaci w sposób realistyczny, spójny z fabułą oraz zasadami
+                                    serwera.</span></p>
+                            <p class="codex-point"><strong>8.4.</strong><span><strong>MG (Metagaming)</strong> -
+                                    wykorzystywanie informacji zdobytych poza grą w rozgrywce IC.</span></p>
+                            <p class="codex-point"><strong>8.5.</strong><span><strong>PG (Powergaming)</strong> -
+                                    wykonywanie działań nierealistycznych lub wymuszanie reakcji innych graczy bez
+                                    możliwości ich odpowiedzi.</span></p>
+                            <p class="codex-point"><strong>8.6.</strong><span><strong>RDM (Random Deathmatch)</strong> -
+                                    zabicie innego gracza bez uzasadnienia fabularnego.</span></p>
+                            <p class="codex-point"><strong>8.7.</strong><span><strong>Combat Log</strong> - opuszczenie
+                                    serwera w trakcie walki lub sytuacji RP w celu uniknięcia konsekwencji.</span></p>
+                            <p class="codex-point"><strong>8.8.</strong><span><strong>FailRP</strong> - prowadzenie
+                                    rozgrywki w sposób nierealistyczny lub zakłócający immersję.</span></p>
+                            <p class="codex-point"><strong>8.9.</strong><span><strong>Griefing</strong> - niszczenie
+                                    mienia lub budowli innych graczy bez uzasadnienia RP.</span></p>
+                            <p class="codex-point"><strong>8.10.</strong><span><strong>Brak NLR (New Life Rule)</strong>
+                                    - gracz po śmierci zachowuje wiedzę o wydarzeniach, jednak zobowiązany jest do
+                                    kontynuowania rozgrywki w sposób realistyczny, bez natychmiastowego odwetu.</span>
+                            </p><a class="codex-back" href="#spis-tresci">↑ Wróć do spisu treści</a>
                         </div>
                     </article>
                 </div>
