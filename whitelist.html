@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="theme-color" content="#07050d">
+    <title>Whitelist — MauveSMP II</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=wl-validation2">
+</head>
+
+<body class="whitelist-page">
+    <div class="intro whitelist-intro" id="intro">
+        <div class="intro-rune">ᛗ</div>
+        <div class="intro-title">MAUVE<span>SMP</span></div>
+        <div class="intro-ii">II</div>
+        <div class="intro-line"></div><small>OTWIERANIE BRAMY</small>
+        <div class="intro-gate-label">WHITELIST</div>
+    </div>
+    <div class="noise"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <header class="nav-wrap scrolled">
+        <nav class="nav container"><a href="index.html" class="brand"><span
+                    class="mini-flame">♠</span><span>MAUVE<span>SMP</span> <b>II</b></span></a>
+            <div class="nav-links"><a href="index.html">← Powrót do kronik</a><a href="regulamin.html">Prawo</a></div>
+        </nav>
+    </header>
+    <main>
+        <section class="whitelist-page-hero">
+            <div class="moon"></div>
+            <div class="fog fog1"></div>
+            <div class="particles" id="particles"></div>
+            <div class="container reveal">
+                <div class="eyebrow"><span></span> BRAMA DO DRUGIEJ ERY</div>
+                <h1><small>ZGŁOSZENIE</small>WHITELIST<span>Y</span></h1>
+                <p>Każda historia zaczyna się od imienia. Opowiedz Wysokiej Radzie, kim będzie Twoja postać.</p>
+                <div class="ornament">◆ ─── ✦ ─── ◆</div>
+            </div>
+        </section>
+        <section class="section whitelist-section" id="application">
+            <div class="whitelist-sigil">ᛗ</div>
+            <div class="container">
+                <p><a class="ticket-check-link" href="whitelist-status.html">✦ Sprawdź status istniejącego podania →</a>
+                </p>
+            </div>
+            <div class="container whitelist-layout">
+                <div class="whitelist-copy reveal"><span>WHITELIST / MAUVESMP II</span>
+                    <h2>OTWÓRZ<br><em>BRAMĘ.</em></h2>
+                    <p>Druga Era jest światem tworzonym przez postacie. Opowiedz nam, kim chcesz zostać, jaką profesję
+                        wybierasz i jaką historię wniesiesz do MauveSMP II.</p>
+                    <div class="application-note"><b>✦</b>
+                        <div><small>REKRUTACJA</small><strong>Twoje zgłoszenie trafi do Wysokiej Rady.</strong>
+                            <p>Wypełnij zgłoszenie uważnie. Po wysłaniu otrzymasz numer podania i prywatny kod dostępu.
+                                Zachowaj oba.</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="wlGateNotice" class="whitelist-form" role="status" style="align-self:start"><div class="form-heading"><span>BRAMA DRUGIEJ ERY</span><b>II</b></div><h2 id="wlGateTitle">Sprawdzanie rekrutacji…</h2><p id="wlGateText">Prosimy o chwilę cierpliwości.</p><p><a class="ticket-check-link" href="whitelist-status.html">Sprawdź istniejące podanie →</a></p><p><a class="ticket-check-link" href="index.html">Powrót na stronę główną →</a></p></div>
+                <form class="whitelist-form reveal delay-1" id="whitelistForm" hidden style="display:none">
+                    <div class="form-heading"><span>FORMULARZ WĘDROWCA</span><b>II</b></div>
+                    <div class="form-grid"><label><span>Nick Minecraft *</span><input name="minecraft"
+                                pattern="[A-Za-z0-9_]{3,16}" required minlength="3" maxlength="16"
+                                placeholder="Twój nick"></label><label><span>Discord
+                                *</span><input name="discord" required maxlength="40"
+                                placeholder="np. lonnek"></label><label class="full profession-field"><span>Profesja
+                                postaci *</span><input type="hidden" name="profession" id="professionInput" required>
+                            <div class="fantasy-select" id="professionSelect"><button class="fantasy-select-trigger"
+                                    type="button" aria-haspopup="listbox" aria-expanded="false"><span
+                                        class="profession-selected"><i>✦</i><b>Wybierz profesję...</b></span><span
+                                        class="select-chevron">⌄</span></button>
+                                <div class="fantasy-options" role="listbox">
+                                    <div role="group" aria-label="Rzemiosło">
+                                        <div aria-hidden="true" style="padding: 10px 12px 5px; color: #b69adb; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; border-top: 1px solid rgba(178,130,246,.16);">Rzemiosło</div>
+                                        <button type="button" data-value="Kowal"><i>⚒</i><span><b>Kowal</b><small>Mistrz ognia i stali</small></span></button>
+                                        <button type="button" data-value="Stolarz"><i>⌂</i><span><b>Stolarz</b><small>Twórca drewnianych wyrobów</small></span></button>
+                                        <button type="button" data-value="Garbarz"><i>◇</i><span><b>Garbarz</b><small>Mistrz obróbki skór</small></span></button>
+                                    </div>
+                                    <div role="group" aria-label="Magia">
+                                        <div aria-hidden="true" style="padding: 10px 12px 5px; color: #b69adb; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; border-top: 1px solid rgba(178,130,246,.16);">Magia</div>
+                                        <button type="button" data-value="Alchemik"><i>⚗</i><span><b>Alchemik</b><small>Badacz mikstur i tajemnic</small></span></button>
+                                        <button type="button" data-value="Zaklinacz"><i>✦</i><span><b>Zaklinacz</b><small>Mistrz magicznych zaklęć</small></span></button>
+                                    </div>
+                                    <div role="group" aria-label="Pozyskiwanie surowców">
+                                        <div aria-hidden="true" style="padding: 10px 12px 5px; color: #b69adb; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; border-top: 1px solid rgba(178,130,246,.16);">Pozyskiwanie surowców</div>
+                                        <button type="button" data-value="Górnik"><i>◆</i><span><b>Górnik</b><small>Poszukiwacz skarbów ziemi</small></span></button>
+                                        <button type="button" data-value="Drwal"><i>♜</i><span><b>Drwal</b><small>Pan lasów i drewna</small></span></button>
+                                    </div>
+                                    <div role="group" aria-label="Żywność i łowiectwo">
+                                        <div aria-hidden="true" style="padding: 10px 12px 5px; color: #b69adb; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; border-top: 1px solid rgba(178,130,246,.16);">Żywność i łowiectwo</div>
+                                        <button type="button" data-value="Rolnik"><i>❧</i><span><b>Rolnik</b><small>Żywiciel krainy</small></span></button>
+                                        <button type="button" data-value="Rybak"><i>≈</i><span><b>Rybak</b><small>Wędrowiec rzek i mórz</small></span></button>
+                                        <button type="button" data-value="Łowca"><i>➶</i><span><b>Łowca</b><small>Tropiciel dzikich ostępów</small></span></button>
+                                        <button type="button" data-value="Kucharz"><i>♨</i><span><b>Kucharz</b><small>Mistrz potraw i smaków</small></span></button>
+                                    </div>
+                                    <div role="group" aria-label="Bez profesji">
+                                        <div aria-hidden="true" style="padding: 10px 12px 5px; color: #b69adb; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; border-top: 1px solid rgba(178,130,246,.16);">Bez profesji</div>
+                                        <button type="button" data-value="Podróżnik"><i>✧</i><span><b>Podróżnik</b><small>Wędrowiec bez przypisanej profesji</small></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </label><label class="full"><span>Imię postaci *</span><input name="character" required
+                                maxlength="40" placeholder="Jak nazywa się Twoja postać?"></label><label
+                            class="full"><span>Pochodzenie postaci *</span><textarea name="origin" required
+                                minlength="5" maxlength="1000"
+                                placeholder="Skąd pochodzi Twoja postać?"></textarea></label><label
+                            class="full"><span>Osobowość postaci *</span><textarea name="personality" required
+                                minlength="20" maxlength="3000"
+                                placeholder="Charakter, słabości i motywacje postaci..."></textarea></label><label
+                            class="full"><span>Historia postaci (opisz także rasę) *</span><textarea name="story"
+                                required minlength="80" maxlength="8000"
+                                placeholder="Kim była Twoja postać? Co przeżyła w Pierwszej Erze lub przed przyzwaniem? Czego pragnie po nieudanym powrocie?"></textarea><small
+                                class="counter"><b id="storyCount">0</b> / 8000</small></label><label
+                            class="full"><span>Doświadczenie w RP *</span><textarea name="experience" required
+                                minlength="10" maxlength="2000"
+                                placeholder="Opisz swoje doświadczenie z roleplay..."></textarea></label><label
+                            class="full"><span>Próba charakteru *</span><textarea name="motivation" required
+                                minlength="40" maxlength="900"
+                                placeholder="Twoja postać może zdobyć to, czego pragnie najbardziej — ale ceną jest zdrada osoby, która jej zaufała. Co robi i dlaczego?"></textarea></label><label
+                            class="full"><span>Twój pomysł na RP *</span><textarea name="roleplay" required
+                                minlength="50" maxlength="1200"
+                                placeholder="Co chciałbyś robić na serwerze? Jak Twoja profesja może wpływać na innych graczy i świat?"></textarea></label><label
+                            class="full"><span>Czym jest metagaming i jak go unikać? *</span><textarea name="rpRules"
+                                required minlength="20" maxlength="4000"
+                                placeholder="Wyjaśnij własnymi słowami..."></textarea></label><label
+                            class="full"><span>Co zrobisz, gdy ktoś łamie regulamin? *</span><textarea name="violation"
+                                required minlength="20" maxlength="4000"
+                                placeholder="Jak zachowasz się w takiej sytuacji?"></textarea></label><label
+                            class="full"><span>Dlaczego chcesz dołączyć na MauveSMP II? *</span><textarea name="why" required
+                                minlength="30" maxlength="700"
+                                placeholder="Napisz krótko, dlaczego chcesz dołączyć."></textarea></label></div><label
+                        class="form-check"><input type="checkbox" required><span>Zapoznałem się z <a
+                                href="regulamin.html">Prawem Krainy</a> i zobowiązuję się przestrzegać zasad
+                            RP.</span></label><button class="primary-btn submit-application" type="submit"><span>PRZEKAŻ
+                            ZGŁOSZENIE RADZIE</span><b>→</b></button>
+                    <div class="form-message" id="formMessage" aria-live="polite"></div>
+                    <div id="whitelistSuccess" class="wl-success" hidden>
+                        <h3>✦ Twoje podanie zostało wysłane!</h3>
+                        <p>Zapisz numer i kod. Kod wyświetlamy tylko teraz.</p>
+                        <p>Numer: <strong id="wlCreatedNumber"></strong></p>
+                        <p>Kod: <code id="wlCreatedCode"></code></p><button type="button" class="primary-btn"
+                            id="wlCopyCode">KOPIUJ KOD</button>
+                        <p><a class="ticket-check-link" href="whitelist-status.html">SPRAWDŹ PODANIE →</a></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container footer-inner">
+            <div class="brand"><span class="mini-flame">♠</span> MAUVE<span>SMP</span> II</div>
+            <p>© 2026 MauveSMP II. Nie jesteśmy powiązani z Mojang Studios.</p>
+            <div class="footer-links"><a href="index.html">Kroniki</a><a href="regulamin.html">Prawo</a></div>
+        </div>
+    </footer>
+    <script src="script.js?v=wl-gate-1"></script>
+</body>
+
+</html>

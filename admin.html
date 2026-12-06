@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0b0711">
+    <title>Wysoka Rada — MauveSMP II</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="admin.css?v=20261116-5">
+<style>.council-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.council-actions button,#councilEdit button{background:#38234e;color:#f5eafa;border:1px solid #67418a;border-radius:8px;padding:9px 14px;cursor:pointer}.council-actions .council-danger{color:#ffb1b1;border-color:#78404b}#councilEdit{background:#191120;color:#f5eafa;border:1px solid #67418a;border-radius:16px;padding:28px;width:min(420px,90vw)}#councilEdit::backdrop{background:#000a}#councilForm{display:grid;gap:14px}#councilForm input:not([type=checkbox]),#councilForm select{display:block;width:100%;padding:10px;background:#100b19;color:#fff;border:1px solid #67418a;border-radius:6px}</style></head>
+
+<body>
+    <div class="ambient"></div>
+    <section id="loginView" class="login card">
+        <div class="rune">♛</div>
+        <p class="eyebrow">MAUVESMP II • PANEL ADMINISTRACYJNY</p>
+        <h1>WYSOKA <em>RADA</em></h1>
+        <p class="muted">Dostęp wyłącznie dla upoważnionej administracji.</p>
+        <form id="loginForm"><label>Adres e-mail<input id="email" type="email" autocomplete="username"
+                    required></label><label>Hasło<input id="password" type="password" autocomplete="current-password"
+                    required></label><button id="loginButton" type="submit" class="primary">ZALOGUJ SIĘ →</button>
+            <p id="loginError" class="error" role="alert"></p>
+        </form>
+        <div class="auth-switch"><button id="showRegister" class="outline" type="button">Złóż podanie do Wysokiej
+                Rady</button></div>
+        <div id="registerArea" hidden>
+            <p class="muted">Utwórz konto, potwierdź e-mail, a następnie zaloguj się, aby wysłać podanie.</p>
+            <form id="registerForm"><label>Nick Minecraft<input id="registerNick" required minlength="3" maxlength="16"
+                        pattern="[A-Za-z0-9_]{3,16}" autocomplete="nickname"
+                        placeholder="Twój nick"></label><label>Adres e-mail<input id="registerEmail" type="email"
+                        required autocomplete="email"></label><label>Hasło<input id="registerPassword" type="password"
+                        required minlength="12" autocomplete="new-password"></label><button id="registerButton"
+                    type="submit" class="primary">UTWÓRZ KONTO →</button>
+                <p id="registerMessage" class="error" role="status" aria-live="polite"></p>
+            </form><button id="backToLogin" class="outline" type="button">← Wróć do logowania</button>
+        </div>
+        <div id="candidateArea" hidden>
+            <p class="eyebrow">PODANIE DO WYSOKIEJ RADY</p>
+            <p class="muted">Konto nie ma jeszcze dostępu do panelu. Wyślij podanie do Założyciela.</p>
+            <form id="candidateForm"><label>Nick Minecraft<input id="candidateNick" required minlength="3"
+                        maxlength="16" pattern="[A-Za-z0-9_]{3,16}"></label><button id="candidateButton" class="primary"
+                    type="submit">WYŚLIJ PODANIE →</button>
+                <p id="candidateMessage" class="error" role="status" aria-live="polite"></p>
+            </form><button id="candidateLogout" class="outline" type="button">Wyloguj</button>
+        </div>
+    </section>
+    <div id="dashboardView" class="app" hidden>
+        <aside id="sidebar" class="sidebar"><a href="index.html" class="brand">ᛗ MAUVE<span>SMP</span> II</a>
+            <div class="side-caption">WYSOKA RADA</div>
+            <nav class="side-nav" aria-label="Panel administracyjny"><button data-view="overview" class="selected">◈
+                    <span>Pulpit</span></button><button data-view="accounts" id="navAccounts">♛
+                    <span>Administracja</span></button><button data-view="applications" id="navApplications" hidden>✉
+                    <span>Rekrutacja Rady</span></button><button data-view="tickets">✉
+                    <span>Tickety</span></button><button data-view="whitelist" id="navWhitelist">✦ <span>Whitelist</span></button></nav>
+            <div class="side-bottom">
+                <div class="side-profile">
+                    <div class="avatar">♛</div>
+                    <div><strong id="sidebarNick"></strong><small id="sidebarRank"></small></div>
+                </div><button id="logoutButton" class="outline">Wyloguj się</button><a href="index.html" class="back">←
+                    Powrót do kronik</a>
+            </div>
+        </aside>
+        <main class="content">
+            <header class="topbar"><button id="mobileMenu" class="mobile-menu" aria-label="Otwórz menu">☰</button>
+                <div>
+                    <p class="eyebrow">DRUGA ERA / WYSOKA RADA</p>
+                    <h1 id="viewTitle">Pulpit</h1>
+                </div><span class="top-status">● SYSTEM ADMINISTRACYJNY</span>
+            </header>
+            <section data-panel="overview" class="page">
+                <div class="welcome card">
+                    <div>
+                        <p class="eyebrow">WITAJ W WYSOKIEJ RADZIE</p>
+                        <h2 id="adminNick"></h2>
+                        <p class="rank" id="adminRank"></p>
+                        <p class="muted">Zarządzaj sprawami MauveSMP II z jednego miejsca.</p>
+                    </div>
+                    <div class="crown">♛</div><span class="status">Aktywne</span>
+                </div>
+                <div class="stats">
+                    <div class="card stat"><span>ADMINISTRACJA</span><strong id="statAdmins">—</strong><small>Kont
+                            administracyjnych</small></div>
+                    <div class="card stat"><span>TICKETY</span><strong id="statTickets">—</strong><small>Wszystkich
+                            zgłoszeń</small>
+                    </div>
+                    <div class="card stat" id="statWhitelistCard"><span>WHITELIST</span><strong id="statWhitelist">—</strong><small>Wszystkich podań</small>
+                    </div>
+                </div>
+                <div class="card intro-card">
+                    <p class="eyebrow">CENTRUM ZARZĄDZANIA</p>
+                    <h3>Kroniki Wysokiej Rady</h3>
+                    <p class="muted">Zarządzaj administracją, zgłoszeniami i rekrutacją do MauveSMP II.</p><button id="openAccounts"
+                        class="outline">Przejdź do administracji →</button>
+                </div>
+            </section>
+            <section data-panel="accounts" class="page" hidden>
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ZARZĄDZANIE RADĄ</p>
+                        <h2>Konta Wysokiej Rady</h2>
+                    </div><button id="openCreate" class="primary">+ Dodaj administratora</button>
+                </div>
+                <div class="card section-card">
+                    <p id="accountsInfo" class="muted">Sprawdzanie dostępu…</p>
+                    <div id="accountsList" class="accounts" hidden></div>
+                </div>
+                <div id="createAdminSection" class="card section-card admin-create" hidden>
+                    <div class="section-heading">
+                        <h3>Powołaj członka Rady</h3><button id="cancelCreate" class="outline">Anuluj</button>
+                    </div>
+                    <p class="muted">Konto zostanie utworzone w Supabase. Hasło przekaż administratorowi bezpiecznym
+                        kanałem.</p>
+                    <form id="createAdminForm">
+                        <div class="form-grid"><label>Nick administratora<input id="newAdminNick" required minlength="3"
+                                    maxlength="32" pattern="[A-Za-z0-9_]+" autocomplete="off"
+                                    placeholder="Nick"></label><label>Adres e-mail<input id="newAdminEmail" type="email"
+                                    required autocomplete="off" placeholder="adres@example.com"></label><label>Hasło
+                                początkowe<input id="newAdminPassword" type="password" required minlength="12"
+                                    maxlength="128" autocomplete="new-password"></label><label>Ranga<select
+                                    id="newAdminRank" required></select></label></div><button id="createAdminButton"
+                            class="primary" type="submit">UTWÓRZ KONTO →</button>
+                        <p id="createAdminMessage" class="error" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+            <section data-panel="applications" class="page" hidden>
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">REKRUTACJA WYSOKIEJ RADY</p>
+                        <h2>Podania do administracji</h2>
+                    </div><button id="refreshApplications" class="outline" type="button">↻ Odśwież zgłoszenia</button>
+                </div>
+                <div class="card section-card">
+                    <p class="muted">Wnioski kandydatów oczekujące na decyzję Założyciela. Zatwierdzenie nadaje wybraną
+                        rangę.</p>
+                    <p id="applicationsInfo" class="muted" role="status" aria-live="polite">Otwórz zakładkę, aby pobrać
+                        zgłoszenia.</p>
+                    <div class="application-filters" role="group" aria-label="Filtruj zgłoszenia"><button type="button"
+                            class="outline selected" data-app-filter="all">Wszystkie</button><button type="button"
+                            class="outline" data-app-filter="pending">Oczekujące</button><button type="button"
+                            class="outline" data-app-filter="approved">Zatwierdzone</button><button type="button"
+                            class="outline" data-app-filter="rejected">Odrzucone</button></div>
+                    <div id="applicationsList" class="applications-list"></div>
+                </div>
+            </section>
+            <section data-panel="tickets" class="page" hidden>
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CENTRUM WSPARCIA</p>
+                        <h2>Tickety graczy</h2>
+                    </div><button id="refreshTickets" class="outline" type="button">↻ Odśwież</button>
+                </div>
+                <div class="card section-card">
+                    <div class="ticket-toolbar"><label>Filtr statusu<select id="adminTicketFilter">
+                                <option value="all">Wszystkie</option>
+                                <option value="open">Otwarte</option>
+                                <option value="in_progress">W trakcie</option>
+                                <option value="closed">Zamknięte</option>
+                            </select></label></div>
+                    <p id="adminTicketsInfo" class="muted" role="status"></p>
+                    <div id="adminTicketsList" class="admin-tickets-list"></div>
+                </div>
+                <div id="adminTicketDetail" class="card section-card" hidden>
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow" id="adminTicketNumber"></p>
+                            <h2 id="adminTicketSubject"></h2>
+                            <p id="adminTicketMeta" class="muted"></p>
+                        </div><button class="outline" type="button" id="adminTicketBack">← Lista</button>
+                    </div>
+                    <div class="ticket-toolbar"><label>Status<select id="adminTicketStatus">
+                                <option value="open">Otwarte</option>
+                                <option value="in_progress">W trakcie</option>
+                                <option value="closed">Zamknięte</option>
+                            </select></label><label>Priorytet<select id="adminTicketPriority">
+                                <option value="low">Niski</option>
+                                <option value="normal">Normalny</option>
+                                <option value="high">Wysoki</option>
+                            </select></label><button id="adminTicketSave" class="outline" type="button">Zapisz
+                            zmiany</button><button id="adminTicketAssign" class="outline" type="button">Przypisz do
+                            mnie</button><button id="adminTicketUnassign" class="outline" type="button">Usuń
+                            przypisanie</button></div>
+                    <div id="adminTicketMessages" class="admin-ticket-messages"></div>
+                    <form id="adminTicketReplyForm"><label>Odpowiedź do gracza<textarea id="adminTicketReply" required
+                                maxlength="1800" placeholder="Napisz odpowiedź..."></textarea></label><label
+                            class="ticket-check"><input type="checkbox" id="adminTicketAnonymous"> Odpowiedz anonimowo
+                            jako Wysoka Rada</label><button type="submit" class="primary">Wyślij odpowiedź →</button>
+                    </form>
+                    <p id="adminTicketDetailInfo" class="muted" role="status"></p>
+                </div>
+            </section>
+            <section data-panel="whitelist" class="page" hidden>
+                <div class="section-heading"><div><p class="eyebrow">BRAMA DRUGIEJ ERY</p><h2>Podania whitelist i postacie RP</h2></div><button class="outline" id="wlRefresh" type="button">↻ Odśwież</button></div>
+                <div class="card section-card"><p class="eyebrow">ZARZĄDZANIE REKRUTACJĄ</p><h3 id="wlGateAdminStatus" aria-live="polite">Sprawdzanie statusu…</h3><p class="muted">Zamknięcie blokuje nowe podania. Dotychczasowe podania pozostają dostępne.</p><button class="outline" type="button" id="wlGateToggle" hidden disabled>Zmień status</button><p class="muted" id="wlGateAdminMessage" role="status"></p></div>
+                <div class="card section-card"><p class="muted" id="wlAdminInfo" role="status">Otwórz zakładkę, aby pobrać zgłoszenia.</p>
+                <label>Filtruj status<select id="wlAdminFilter"><option value="">Wszystkie</option><option value="pending">Oczekujące</option><option value="in_review">W ocenie</option><option value="changes_requested">Do poprawy</option><option value="approved">Zaakceptowane</option><option value="rejected">Odrzucone</option></select></label><div id="wlAdminList" class="wl-admin-list"></div></div>
+                <div class="card section-card" id="wlAdminDetail" hidden><div class="wl-detail-heading"><h3 id="wlAdminHeading">Podanie</h3><button type="button" class="outline" id="wlCollapse" aria-expanded="true" aria-controls="wlDetailBody">− Zwiń podanie</button></div><div id="wlDetailBody"><div id="wlAdminFields"></div><h3>Historia decyzji</h3><div id="wlAdminHistory"></div>
+                <label>Uzasadnienie decyzji<textarea id="wlAdminReason" maxlength="2000" placeholder="Powód odrzucenia lub prośby o poprawki..."></textarea></label>
+                <div class="wl-admin-actions"><button type="button" class="outline" data-wl-decision="in_review">Rozpocznij ocenę</button><button type="button" class="outline" data-wl-decision="changes_requested">Poproś o poprawki</button><button type="button" class="primary" data-wl-decision="approved">Zaakceptuj</button><button type="button" class="outline" data-wl-decision="rejected">Odrzuć</button></div><p class="muted" id="wlAdminDecisionInfo" role="status"></p></div></div>
+            </section>
+            <footer>© 2026 MauveSMP II • Niepowiązane z Mojang Studios.</footer>
+        </main>
+    </div>
+    <div id="rejectModal" class="modal-backdrop" hidden>
+        <section class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="rejectTitle"
+            aria-describedby="rejectDescription">
+            <p class="eyebrow">DECYZJA WYSOKIEJ RADY</p>
+            <h2 id="rejectTitle">Odrzuć podanie</h2>
+            <p id="rejectDescription" class="muted"></p>
+            <form id="rejectForm">
+                <label for="rejectReason">Powód odrzucenia <span class="required">*</span></label>
+                <textarea id="rejectReason" minlength="5" maxlength="1000" required rows="5"
+                    placeholder="Wyjaśnij kandydatowi decyzję Rady..."></textarea>
+                <p id="rejectError" class="error" role="alert"></p>
+                <div class="modal-actions"><button type="button" class="outline"
+                        id="cancelReject">Anuluj</button><button type="submit" class="reject-application"
+                        id="confirmReject">Odrzuć podanie</button></div>
+            </form>
+        </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <dialog id="councilEdit"><form id="councilForm"><h2>Edytuj administratora</h2><label>Nick<input id="councilNick" required minlength="2" maxlength="40"></label><label>Ranga<select id="councilRank"><option value="owner">Właściciel</option><option value="head_admin">Head Administrator</option><option value="admin">Administrator</option></select></label><label><input type="checkbox" id="councilActive"> Konto aktywne</label><button id="councilSave" type="submit">Zapisz</button><button type="button" onclick="document.getElementById('councilEdit').close()">Anuluj</button></form></dialog>
+    <script src="admin.js?v=wl-gate-1"></script>
+</body>
+
+</html>

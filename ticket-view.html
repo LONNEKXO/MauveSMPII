@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="theme-color" content="#07050d">
+    <title>Twoje zgłoszenie — MauveSMP II</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261116-chat3">
+</head>
+
+<body class="ticket-page ticket-view-page">
+    <div class="intro ticket-intro" id="intro">
+        <div class="intro-rune">✉</div>
+        <div class="intro-title">MAUVE<span>SMP</span></div>
+        <div class="intro-ii">II</div>
+        <div class="intro-line"></div><small>OTWIERANIE ZGŁOSZENIA</small>
+        <div class="intro-gate-label">PRYWATNA ROZMOWA</div>
+    </div>
+    <div class="noise"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="vignette"></div>
+    <header class="nav-wrap scrolled">
+        <nav class="nav container"><a href="index.html" class="brand"><span
+                    class="mini-flame">♠</span><span>MAUVE<span>SMP</span> <b>II</b></span></a>
+            <div class="nav-links"><a href="ticket.html">← NOWE ZGŁOSZENIE</a><a href="index.html">STRONA GŁÓWNA</a>
+            </div>
+        </nav>
+    </header>
+    <main class="ticket-view-main">
+        <section class="ticket-view-shell section" id="ticketConversation">
+            <div class="container">
+                <div id="ticketNotFound" class="ticket-not-found reveal" hidden><span>✦</span>
+                    <h1>NIE ODNALEZIONO<br><em>ZGŁOSZENIA.</em></h1>
+                    <p>Nie odnaleziono zgłoszenia. Sprawdź numer i kod dostępu.</p><a
+                        class="primary-btn" href="ticket.html"><span>UTWÓRZ ZGŁOSZENIE</span><b>→</b></a>
+                </div>
+                <div class="ticket-lookup">
+                    <h2>Otwórz swoje zgłoszenie</h2>
+                    <p class="muted">Podaj numer ticketu i otrzymany tajny kod. Konto nie jest wymagane.</p>
+                    <form id="ticketLookupForm"><label>Numer ticketu<input id="ticketLookupNumber" type="number" min="1"
+                                required placeholder="np. 1"></label><label>Tajny kod dostępu<input
+                                id="ticketLookupCode" type="text" required minlength="64" maxlength="64"
+                                autocomplete="off" placeholder="64-znakowy kod"></label><button class="primary-btn"
+                            type="submit">SPRAWDŹ ZGŁOSZENIE →</button></form>
+                    <p id="ticketLookupInfo" class="muted" role="status"></p>
+                </div>
+                <div id="ticketViewContent" hidden>
+                    <div class="ticket-view-heading reveal">
+                        <div><span>PRYWATNY KANAŁ WSPARCIA</span>
+                            <h1 id="ticketViewSubject">ZGŁOSZENIE</h1>
+                        </div>
+                        <div class="ticket-id-block"><small>NUMER</small><strong id="ticketViewId">#MS-...</strong>
+                        </div>
+                    </div>
+                    <div class="ticket-view-meta reveal">
+                        <div><small>STATUS</small><strong id="ticketViewStatus">OTWARTE</strong></div>
+                        <div><small>KATEGORIA</small><strong id="ticketViewCategory">—</strong></div>
+                        <div><small>GRACZ</small><strong id="ticketViewPlayer">—</strong></div>
+                        <div><small>DOSTĘP</small><strong>PRYWATNY</strong></div>
+                    </div>
+                    <div class="ticket-live-card reveal">
+                        <div class="ticket-live-top">
+                            <div><span class="ticket-status-dot"></span><b>ROZMOWA Z ADMINISTRACJĄ</b></div>
+                            <small>MAUVESMP II</small>
+                        </div>
+                        <div class="conversation-body ticket-live-messages" id="ticketMessages"></div>
+                        <form class="ticket-reply-form" id="ticketReplyForm"><label><span>TWOJA
+                                    ODPOWIEDŹ</span><textarea id="ticketReply" maxlength="1800" required
+                                    placeholder="Napisz wiadomość do administracji..."></textarea><small
+                                    class="counter"><b id="ticketReplyCount">0</b> / 1800</small></label><button
+                                class="primary-btn" type="submit"><span>WYŚLIJ WIADOMOŚĆ</span><b>→</b></button></form>
+                        <div id="ticketClosedInfo" class="ticket-demo-warning" hidden>✦ Zgłoszenie zamknięte. Nie można
+                            dodawać kolejnych odpowiedzi.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container footer-inner">
+            <div class="brand"><span class="mini-flame">♠</span> MAUVE<span>SMP</span> II</div>
+            <p>© 2026 MauveSMP II. Nie jesteśmy powiązani z Mojang Studios.</p>
+            <div class="footer-links"><a href="index.html">Kroniki</a><a href="regulamin.html">Prawo</a></div>
+        </div>
+    </footer>
+    <script src="script.js?v=tickets-live-2"></script>
+</body>
+
+</html>
