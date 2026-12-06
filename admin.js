@@ -48,15 +48,13 @@ async function loadAccount(user) {
   $('sidebarNick').textContent = data.username;
   $('sidebarRank').textContent = labels[data.rank];
   $('statAdmins').textContent = '—';
-  $('navAccounts').hidden = !['founder', 'owner'].includes(data.rank);
+  $('navAccounts').hidden = false;
   $('navApplications').hidden = data.rank !== 'founder';
   $('navWhitelist').hidden = !['founder', 'owner', 'head_admin'].includes(data.rank);
   $('statWhitelistCard').hidden = !['founder', 'owner', 'head_admin'].includes(data.rank);
   $('loginView').hidden = true;
   $('dashboardView').hidden = false;
-  $('accountsInfo').textContent = ['founder', 'owner'].includes(data.rank)
-    ? 'Lista kont administracyjnych i ich uprawnień.'
-    : 'Zarządzanie kontami jest dostępne wyłącznie dla Założyciela i Właściciela.';
+  $('accountsInfo').textContent = 'Lista kont administracyjnych i ich uprawnień.';
   $('accountsList').hidden = true;
   $('accountsList').replaceChildren();
   const deep = new URLSearchParams(location.search);
@@ -65,19 +63,7 @@ async function loadAccount(user) {
   const wlLink = deep.get('whitelist');
   if (validId.test(ticketLink || '')) { location.replace('admin-ticket.html?id=' + encodeURIComponent(ticketLink)); return; }
   if (validId.test(wlLink || '') && ['founder', 'owner', 'head_admin'].includes(data.rank)) { setView('whitelist'); await openWhitelist(wlLink); }
-  if (['founder', 'owner'].includes(data.rank)) {
-    const { data: accounts, error: listError } = await db.from('admin_profiles').select('username,rank,active').order('created_at', { ascending: true });
-    if (request !== generation) return;
-    if (listError) { $('accountsInfo').textContent = 'Nie udało się pobrać listy kont.'; return; }
-    for (const account of accounts || []) {
-      const row = document.createElement('div'); row.className = 'account-row';
-      const nick = document.createElement('strong'); nick.textContent = account.username;
-      const rank = document.createElement('small'); rank.textContent = `${labels[account.rank] || account.rank} · ${account.active ? 'Aktywne' : 'Nieaktywne'}`;
-      row.append(nick, rank); $('accountsList').append(row);
-    }
-    $('accountsList').hidden = false;
-    $('statAdmins').textContent = String((accounts || []).length);
-  }
+  await loadCouncil(request);
 }
 $('loginForm').addEventListener('submit', async event => {
   event.preventDefault();
@@ -147,21 +133,7 @@ $('createAdminForm').addEventListener('submit', async event => {
     message.textContent = `Utworzono konto ${result.administrator.username}.`;
     message.classList.add('success-message');
     $('createAdminForm').reset();
-    // Aktualizacja listy; formularz i komunikat pozostają widoczne.
-    const { data: accounts, error: listError } = await db.from('admin_profiles').select('username,rank,active').order('created_at', { ascending: true });
-    if (!listError) {
-      $('accountsList').replaceChildren();
-      for (const account of accounts || []) {
-        const row = document.createElement('div'); row.className = 'account-row';
-        const nick = document.createElement('strong'); nick.textContent = account.username;
-        const rank = document.createElement('small'); rank.textContent = `${labels[account.rank] || account.rank} · ${account.active ? 'Aktywne' : 'Nieaktywne'}`;
-        row.append(nick, rank); $('accountsList').append(row);
-      }
-      $('accountsList').hidden = false;
-      $('statAdmins').textContent = String((accounts || []).length);
-    } else {
-      message.textContent += ' Nie udało się odświeżyć listy (sprawdź RLS).';
-    }
+    await loadCouncil(generation);
   } catch (error) {
     message.textContent = error.message || 'Nie udało się utworzyć konta.';
   } finally {
@@ -172,7 +144,7 @@ $('createAdminForm').addEventListener('submit', async event => {
 
 // Nawigacja bez przeładowywania strony.
 function setView(view) {
-  if (view === 'accounts' && !['founder', 'owner'].includes(currentRank)) view = 'overview';
+  if (view === 'accounts' && !currentRank) view = 'overview';
   if (view === 'applications' && currentRank !== 'founder') view = 'overview';
   if (view === 'whitelist' && !['founder', 'owner', 'head_admin'].includes(currentRank)) view = 'overview';
   document.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== view; });
@@ -473,3 +445,31 @@ setInterval(async () => {
   try { const r = await adminTicketCall('admin_list'); ticketsCache = r.tickets || []; $('statTickets').textContent = String(ticketsCache.length); renderTicketList(); } catch (_) {}
   finally { ticketsListRefreshing = false; }
 }, 3000);
+
+async function loadCouncil(request = generation) {
+  const {data, error} = await db.from('admin_profiles').select('id,username,rank,active');
+  if (request !== generation || !currentUser) return;
+  if (error) { $('accountsInfo').textContent = 'Nie udało się pobrać listy kont.'; return; }
+  const root = $('accountsList'); root.replaceChildren();
+  const order = ['founder','owner','head_admin','admin'];
+  const accounts = (data || []).sort((a,b)=>order.indexOf(a.rank)-order.indexOf(b.rank)||a.username.localeCompare(b.username,'pl'));
+  for (const account of accounts) {
+    const row = document.createElement('div'); row.className='account-row';
+    const nick = document.createElement('strong'); nick.textContent=account.username;
+    const rank = document.createElement('small'); rank.textContent=`${labels[account.rank]} · ${account.active?'Aktywne':'Nieaktywne'}`;
+    const right=document.createElement('div'); right.className='council-actions'; right.append(rank); row.append(nick,right);
+    if(currentRank==='founder' && account.rank!=='founder' && account.id!==currentUser.id){
+      const edit=document.createElement('button'); edit.type='button'; edit.textContent='Edytuj'; edit.onclick=()=>editCouncil(account);
+      const remove=document.createElement('button'); remove.type='button'; remove.textContent='Usuń'; remove.className='council-danger'; remove.onclick=async()=>{if(confirm(`Odebrać dostęp administracyjny użytkownikowi ${account.username}? Konto logowania pozostanie.`)) await saveCouncil({target_id:account.id,operation:'remove'});}; right.append(edit,remove);
+    } root.append(row);
+  }
+  root.hidden=false; $('statAdmins').textContent=String(accounts.length);
+}
+async function saveCouncil(args){
+  const {error}=await db.rpc('manage_council_profile',args);
+  if(error){alert(error.message);return false;} await loadCouncil();return true;
+}
+function editCouncil(account){
+ const dialog=$('councilEdit'); $('councilNick').value=account.username; $('councilRank').value=account.rank; $('councilActive').checked=account.active;
+ $('councilForm').onsubmit=async e=>{e.preventDefault();const button=$('councilSave');button.disabled=true;try{if(await saveCouncil({target_id:account.id,operation:'edit',new_username:$('councilNick').value.trim(),new_rank:$('councilRank').value,new_active:$('councilActive').checked}))dialog.close();}finally{button.disabled=false;}}; dialog.showModal();
+}
