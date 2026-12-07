@@ -40,8 +40,12 @@
     @media(max-width:850px) { .discord-portal { grid-template-columns:1fr; } .discord-cta { width:fit-content; max-width:100%; box-sizing:border-box; } }
     @media(max-width:420px) { .discord-cta { padding:18px 14px; gap:10px; } .discord-cta svg { width:32px; height:32px; } }
     @media(prefers-reduced-motion:reduce) { .discord-portal,.discord-portal::before,.discord-cta::after { animation:none; } .discord-cta { transition:none; } }
+  
+    #discord { scroll-margin-top: 110px; }
+    html { scroll-behavior: smooth; }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
-  <link rel="stylesheet" href="atmosphere.css?v=2">
+  <link rel="stylesheet" href="atmosphere.css?v=3">
   <script>(function(){if(window===window.top){location.replace('mauve-shell.html?v=awakening3&entry='+encodeURIComponent(location.pathname+location.search+location.hash));}else{document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.hasAttribute('download')||a.target&&a.target!=='_self')return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;if(u.pathname===location.pathname&&u.search===location.search)return;try{if(parent.mauveNavigate&&/\/(index|lore|regulamin|ticket|ticket-view|whitelist|whitelist-status)\.html$/.test(u.pathname)){e.preventDefault();parent.mauveNavigate(u.href)}}catch(_){} });}})();</script>
 <style>#intro{display:none!important}</style></head>
 
@@ -60,7 +64,7 @@
           class="mini-flame">♠</span><span>MAUVE<span>SMP</span> <b>II</b></span></a><button class="menu-btn"
         id="menuBtn">☰</button>
       <div class="nav-links" id="navLinks"><a href="#about">Świat</a><a href="lore.html">Kroniki</a><a
-          href="regulamin.html">Prawo</a><a href="#faq">FAQ</a><a href="#team">Rada</a><a href="ticket.html">Wsparcie</a><a href="https://discord.gg/5E6mDN5NVc" target="_blank" rel="noopener noreferrer">Discord</a><a href="whitelist.html"
+          href="regulamin.html">Prawo</a><a href="#faq">FAQ</a><a href="#team">Rada</a><a href="ticket.html">Wsparcie</a><a href="#discord">Discord</a><a href="whitelist.html"
           class="nav-cta">Whitelist</a></div>
     </nav>
   </header>
@@ -280,7 +284,7 @@
     <div class="container footer-inner">
       <div class="brand"><span class="mini-flame">♠</span> MAUVE<span>SMP</span> <b>II</b></div>
       <p>© 2026 MAUVESMP II • MEDIEVAL FANTASY ROLEPLAY • Niepowiązane z Mojang Studios.</p>
-      <div class="footer-links"><a href="lore.html">Kroniki</a><a href="regulamin.html">Prawo</a><a href="ticket.html">Zgłoszenie</a><a href="#faq">FAQ</a><a href="https://discord.gg/5E6mDN5NVc">Discord</a></div>
+      <div class="footer-links"><a href="lore.html">Kroniki</a><a href="regulamin.html">Prawo</a><a href="ticket.html">Zgłoszenie</a><a href="#faq">FAQ</a><a href="#discord">Discord</a></div>
     </div>
   </footer>
   <div class="toast" id="toast">Skopiowano adres serwera.</div>
