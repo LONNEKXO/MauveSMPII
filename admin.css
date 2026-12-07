@@ -777,10 +777,78 @@ footer {
         align-items: flex-start
     }
 }
+
 /* Whitelist */
-.wl-admin-list{display:grid;gap:9px;margin-top:18px}.wl-list-button{width:100%;text-align:left;padding:15px;background:#170e21;color:#eee;border:1px solid #55366c;border-radius:8px}.wl-list-button:hover{border-color:#b98aff}.wl-admin-actions{display:flex;flex-wrap:wrap;gap:10px}.wl-admin-actions button{margin:0}.wl-admin-list button{font:inherit}#wlAdminFields p,#wlAdminHistory p{padding:11px 0;border-bottom:1px solid #3b294a;white-space:pre-wrap;overflow-wrap:anywhere}#wlAdminDetail textarea{width:100%;min-height:95px;background:#0b0812;color:#fff;border:1px solid #594064;padding:12px;border-radius:6px}
+.wl-admin-list {
+    display: grid;
+    gap: 9px;
+    margin-top: 18px
+}
+
+.wl-list-button {
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    background: #170e21;
+    color: #eee;
+    border: 1px solid #55366c;
+    border-radius: 8px
+}
+
+.wl-list-button:hover {
+    border-color: #b98aff
+}
+
+.wl-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px
+}
+
+.wl-admin-actions button {
+    margin: 0
+}
+
+.wl-admin-list button {
+    font: inherit
+}
+
+#wlAdminFields p,
+#wlAdminHistory p {
+    padding: 11px 0;
+    border-bottom: 1px solid #3b294a;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere
+}
+
+#wlAdminDetail textarea {
+    width: 100%;
+    min-height: 95px;
+    background: #0b0812;
+    color: #fff;
+    border: 1px solid #594064;
+    padding: 12px;
+    border-radius: 6px
+}
+
 /* Zwijany podgląd whitelisty */
-.wl-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.wl-detail-heading h3{margin:0}
-#wlDetailBody[hidden]{display:none!important}
-#wlCollapse{white-space:nowrap}
+.wl-detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px
+}
+
+.wl-detail-heading h3 {
+    margin: 0
+}
+
+#wlDetailBody[hidden] {
+    display: none !important
+}
+
+#wlCollapse {
+    white-space: nowrap
+}
